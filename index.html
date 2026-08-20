@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>my strait |  تنگه من</title>
+    <!-- استایل‌های فونت و آیکون -->
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <!-- کتابخانه افکت شادباش نهایی -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+    <style>
+        :root {
+            --primary-color: #ff4b4b;
+            --secondary-color: #1b5e20;
+            --background-color: #f8f9fa;
+            --card-background: #ffffff;
+            --text-color: #333333;
+        }
+
+        body {
+            font-family: 'Vazirmatn', Tahoma, sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+            background: var(--card-background);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .big-title {
+            color: var(--primary-color);
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            font-size: 15px;
+            color: #666;
+            margin-bottom: 5px;
+            line-height: 1.6;
+        }
+
+        .sub-subtitle {
+            font-size: 14px;
+            color: #777;
+            margin-bottom: 25px;
+
+        }
+
+        .step-content {
+            display: none;
+        }
+
+        .step-content.active {
+            display: block;
+        }
+
+        /* دکمه‌ها */
+        .btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 16px;
+            font-family: inherit;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.2s, transform 0.1s;
+            margin-top: 15px;
+        }
+
+        .btn:hover {
+            background-color: #e03e3e;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-success {
+            background-color: #4CAF50;
+        }
+
+        .btn-success:hover {
+            background-color: #43a047;
+        }
+
+        .btn-secondary {
+            background-color: #6c757d;
+        }
+
+        .btn-secondary:hover {
+            background-color: #5a6268;
+        }
+
+        /* انیمیشن فرمان کشتی */
+        .wheel-container {
+            margin: 30px 0;
+            perspective: 1000px;
+        }
+
+        .wheel-spin {
+            width: 120px;
+            height: 120px;
+            color: var(--primary-color);
+            animation: spin 5s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* نوار پیشرفت */
+        .progress-container {
+            width: 100%;
+            background-color: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .progress-bar {
+            width: 0%;
+            height: 12px;
+            background-color: var(--primary-color);
+            transition: width 0.5s ease-out;
+        }
+
+        .progress-text {
+            font-size: 14px;
+            color: #555;
+            font-weight: bold;
+        }
+
+        /* فرم‌ها و انتخاب‌گرها */
+        .form-group {
+            text-align: right;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 15px;
+            background-color: #fff;
+        }
+
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .radio-option:hover {
+            background-color: #f1f1f1;
+        }
+
+        .radio-option input {
+            cursor: pointer;
+        }
+
+        /* استایل سند رسمی عبور */
+        .permit-document {
+            background-color: #fffdf5; /* رنگ مایل به کاغذ قدیمی دیپلماتیک */
+            border: 4px double #8d6e63;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: inset 0 0 30px rgba(139, 94, 60, 0.08), 0 4px 15px rgba(0,0,0,0.05);
+            text-align: right;
+            margin-top: 25px;
+        }
+
+        .permit-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #8d6e63;
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+        }
+
+        .permit-logo {
+            width: 65px;
+            height: 65px;
+            object-fit: contain;
+        }
+
+        .permit-title-container {
+            text-align: center;
+            flex-grow: 1;
+        }
+
+        .permit-main-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: #2e3d49;
+            margin: 5px 0;
+        }
+
+        .permit-subtitle {
+            font-size: 11px;
+            color: #5a6e7f;
+            margin: 1px 0;
+        }
+
+        .permit-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+            font-size: 13.5px;
+            background-color: rgba(255, 255, 255, 0.5);
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #e0d4c3;
+        }
+
+        .permit-item {
+            border-bottom: 1px dashed #d7ccc8;
+            padding-bottom: 5px;
+        }
+
+        .permit-statement-box {
+            background-color: rgba(255, 255, 255, 0.8);
+            border: 1px solid #e0d4c3;
+            padding: 15px;
+            border-radius: 8px;
+            font-style: italic;
+            font-size: 13px;
+            color: #4e342e;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .permit-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 25px;
+        }
+
+        .permit-stamp-col {
+            text-align: center;
+            position: relative;
+        }
+
+        .permit-sign-col {
+            text-align: center;
+            min-width: 180px;
+        }
+
+        /* مُهر قرمز رسمی با افکت دایره‌ای */
+        .official-stamp {
+            border: 3px dashed #d32f2f;
+            color: #d32f2f;
+            border-radius: 50%;
+            width: 95px;
+            height: 95px;
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-size: 8.5px;
+            font-weight: bold;
+            line-height: 1.3;
+            transform: rotate(-12deg);
+            opacity: 0.8;
+            background-color: rgba(255, 255, 255, 0.4);
+            user-select: none;
+        }
+
+        /* امضای افسر ساحلی */
+        .signature-line {
+            font-family: 'Courier New', cursive, sans-serif;
+            font-size: 14px;
+            color: #0d47a1;
+            transform: rotate(-3deg);
+            margin: 8px 0;
+            display: inline-block;
+            border-bottom: 1px solid #0d47a1;
+            padding-bottom: 2px;
+            font-weight: bold;
+        }
+
+        .alert {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            text-align: right;
+            font-weight: bold;
+        }
+
+        .alert-success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .alert-info {
+            background-color: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+
+        .price-tag {
+            font-size: 20px;
+            color: #333;
+            margin: 20px 0;
+            text-align: right;
+        }
+
+        .price-amount {
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="big-title">🚢 سامانه هوشمند عبور از تنگه هرمز (تنگه من)</div>
+    <div class="subtitle">سریع‌ترین و امن‌ترین راه عبور از آبراه‌های بین‌المللی با طعم بومی!</div>
+    <div class="sub-subtitle">این پروژه واقعی نیست، باورش نکنید!</div>
+
+    <!-- فایل صوتی بوق کشتی -->
+    <audio id="hornAudio" src="https://dl4.fara-download.ir/2022/4/4/audio/ship_horn/boat.mp3"></audio>
+
+    <!-- ----------------- مرحله اول: صفحه اصلی ----------------- -->
+    <div id="step-home" class="step-content active">
+        <h3 style="text-align: right;">خوش آمدید کاپیتان!</h3>
+        <p style="text-align: right; line-height: 1.6; color: #555;">
+            برای عبور بی دردسر از تنگه هرمز، کافیست درخواست خود را ثبت کنید تا نزدیک‌ترین ناوگان گشتی منطقه به شما متصل شود.
+        </p>
+        <button class="btn" onclick="startSearching()">🚀 درخواست عبور فوری</button>
+    </div>
+
+    <!-- ----------------- مرحله دوم: جستجو و لودینگ ----------------- -->
+    <div id="step-searching" class="step-content">
+        <div class="wheel-container">
+            <!-- فرمان کشتی SVG متحرک با چرخش پیوسته -->
+            <svg class="wheel-spin" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="50" cy="50" r="32" stroke="currentColor" stroke-width="4" fill="none" />
+                <circle cx="50" cy="50" r="10" stroke="currentColor" stroke-width="4" fill="none" />
+                <line x1="50" y1="10" x2="50" y2="90" stroke="currentColor" stroke-width="4" />
+                <line x1="10" y1="50" x2="90" y2="50" stroke="currentColor" stroke-width="4" />
+                <line x1="22" y1="22" x2="78" y2="78" stroke="currentColor" stroke-width="4" />
+                <line x1="22" y1="78" x2="78" y2="22" stroke="currentColor" stroke-width="4" />
+                <circle cx="50" cy="6" r="3" fill="currentColor" />
+                <circle cx="50" cy="94" r="3" fill="currentColor" />
+                <circle cx="6" cy="50" r="3" fill="currentColor" />
+                <circle cx="94" cy="50" r="3" fill="currentColor" />
+                <circle cx="19" cy="19" r="3" fill="currentColor" />
+                <circle cx="81" cy="81" r="3" fill="currentColor" />
+                <circle cx="19" cy="81" r="3" fill="currentColor" />
+                <circle cx="81" cy="19" r="3" fill="currentColor" />
+            </svg>
+        </div>
+        
+        <button class="btn btn-secondary" onclick="playHorn()" style="width: auto; margin-bottom: 20px;">🔔 بوق زدن (Honk!)</button>
+
+        <div class="progress-container">
+            <div id="progress-bar" class="progress-bar"></div>
+        </div>
+        <div id="progress-text" class="progress-text">در حال برقراری ارتباط با شناورهای گشتی... 0%</div>
+    </div>
+
+    <!-- ----------------- مرحله سوم: اختصاص افسر و پرداخت ----------------- -->
+    <div id="step-assigned" class="step-content">
+        <div class="alert alert-success">✅ درخواست شما با موفقیت به یکی از ناوگان‌های مستقر ارسال و تایید شد!</div>
+        <div class="alert alert-info" id="officer-info">👮‍♂️ افسر مسئول پرونده شما: </div>
+
+        <hr style="border: 0; border-top: 1px solid #ccc; margin: 20px 0;">
+        <h3 style="text-align: right;">📦 لطفا جزئیات بار و نحوه پرداخت خود را مشخص کنید:</h3>
+
+        <div class="form-group">
+            <label for="cargo-select">نوع بار کشتی را انتخاب کنید:</label>
+            <select id="cargo-select" onchange="calculatePrice()">
+                <option value="crude">نفت خام (Crude Oil)</option>
+                <option value="lng">گاز مایع (LNG)</option>
+                <option value="food">مواد غذایی و غلات</option>
+                <option value="pesticide">کود شیمیایی</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>روش پرداخت عوارض عبور:</label>
+            <div class="radio-group">
+                <label class="radio-option">
+                    <input type="radio" name="payment" value="usd" checked onclick="calculatePrice()">
+                    <span>دلار آمریکا (USD)</span>
+                </label>
+                <label class="radio-option">
+                    <input type="radio" name="payment" value="irr" onclick="calculatePrice()">
+                    <span>ریال ایران (IRR)</span>
+                </label>
+                <label class="radio-option">
+                    <input type="radio" name="payment" value="btc" onclick="calculatePrice()">
+                    <span>بیت‌کوین (BTC)</span>
+                </label>
+                <label class="radio-option">
+                    <input type="radio" name="payment" value="gold" onclick="calculatePrice()">
+                    <span>طلا (به گرم یا سکه)</span>
+                </label>
+                <label class="radio-option">
+                    <input type="radio" name="payment" value="saffron" onclick="calculatePrice()">
+                    <span>تهاتر با زعفران اعلای ایرانی</span>
+                </label>
+                <label class="radio-option">
+                    <input type="radio" name="payment" value="barter" onclick="calculatePrice()">
+                    <span>تهاتر با نفت خام</span>
+                </label>
+                <label class="radio-option">
+                    <input type="radio" name="payment" value="pos" onclick="calculatePrice()">
+                    <span>کارت‌خوان سیار روی قایق تندرو</span>
+                </label>
+                <label class="radio-option">
+                    <input type="radio" name="payment" value="cleaning" onclick="calculatePrice()">
+                    <span>خدمات فیزیکی (تمیزکاری قایق گشتی)</span>
+                </label>
+                <label class="radio-option">
+                    <input type="radio" name="payment" value="music" onclick="calculatePrice()">
+                    <span>خدمات هنری (موسیقی سنتی روی آب)</span>
+                </label>
+            </div>
+        </div>
+
+        <div class="price-tag">
+            💳 مبلغ قابل پرداخت: <span id="final-price-display" class="price-amount"></span>
+        </div>
+
+        <button class="btn btn-success" onclick="generateReceipt()">💳 پرداخت عوارض و صدور مجوز عبور</button>
+    </div>
+
+    <!-- ----------------- مرحله چهارم: فاکتور نهایی ----------------- -->
+    <div id="step-receipt" class="step-content">
+        <div class="alert alert-success" style="text-align: center;">🟢 مجوز عبور رسمی صادر و به کلیه یگان‌های گشتی ابلاغ گردید!</div>
+
+        <!-- سند رسمی شبیه‌سازی شده ترانزیت -->
+        <div class="permit-document">
+            <div class="permit-header">
+                <img class="permit-logo" src="https://tse1.mm.bing.net/th/id/OIP.9FjOjMEoLwk343g7nLWUrgHaHa" alt="نشان ملی ایران">
+                
+                <div class="permit-title-container">
+                    <div class="permit-subtitle">به نام خداوند تنگه‌ها و آب‌ها</div>
+                    <div class="permit-subtitle">نیروی دریایی ساحلی</div>
+                    <div class="permit-subtitle"> ناوگان گشتی هرمز - واحد هفت ساحلی </div>
+                </div>
+                
+                <img class="permit-logo" src="https://img.magnific.com/premium-vector/beach-house-logo_10250-3497.jpg" alt="گشت دریایی منطقه">
+            </div>
+            
+            <div style="text-align: center; font-weight: bold; margin-bottom: 20px; font-size: 15px; color: #4e342e; text-decoration: underline;">
+                مجوز عبور و ترانزیت بین‌المللی از آبراه تنگه هرمز
+            </div>
+            
+            <div class="permit-grid">
+                <div class="permit-item"><strong>شناسه مجوز:</strong> <span id="receipt-id"></span></div>
+                <div class="permit-item"><strong>تاریخ صدور:</strong> <span id="receipt-date"></span></div>
+                <div class="permit-item"><strong>نوع بار ترانزیتی:</strong> <span id="receipt-cargo"></span></div>
+                <div class="permit-item"><strong>روش تسویه عوارض:</strong> <span id="receipt-payment"></span></div>
+                <div class="permit-item" style="grid-column: span 2;"><strong>مبلغ عوارض نهایی:</strong> <span id="receipt-price" style="color: #d32f2f; font-weight: bold;"></span></div>
+            </div>
+            
+            <div class="permit-statement-box" id="receipt-statement">
+                <!-- بیانیه تایید افسر -->
+            </div>
+            
+            <div class="permit-footer">
+                <div class="permit-stamp-col">
+                    <!-- مهر دایره‌ای شبیه‌سازی شده با CSS -->
+                    <div class="official-stamp">
+                        ناوگان هفتم ساحلی<br>
+                        ★ تایید شد ★<br>
+                        کنترل ترانزیت هرمز
+                    </div>
+                </div>
+                <div class="permit-sign-col">
+                    <div style="font-size: 11px; color: #757575;">امضا و تایید افسر گشت ساحلی:</div>
+                    <div id="receipt-officer-signature" class="signature-line"></div>
+                    <div style="font-size: 11px; font-weight: bold; margin-top: 3px; color: #424242;">ستاد فرماندهی نظارت بر تنگه</div>
+                </div>
+            </div>
+        </div>
+
+        <button class="btn" onclick="resetApp()">🔄 سفر جدید (ثبت درخواست مجدد)</button>
+    </div>
+</div>
+
+<script>
+    // اطلاعات و دادهای ثابت گسترش‌یافته
+    const RANKS = [
+        "سروان", "سرهنگ", "ناخدا دوم", "دریادار", "امیر", 
+        "ناوبان یکم", "ناخدا سوم", "دریابان", "رئیس ناوبری", "سرگروهبان"
+    ];
+    const FIRST_NAMES = [
+        "علیرضا", "محسن", "جواد", "غلامرضا", "اصغر", "حسین", "مرتضی", "فریدون",
+        "رضا", "عباس", "هاشم", "کامران", "احمد", "مهدی", "یاسر", "مسعود", "اکبر"
+    ];
+    const LAST_NAMES = [
+        "محسنی", "بابایی", "رضایی", "حسینی", "امیری", "ویسی", "کوهستانی",
+        "بندری", "جباری", "هاشمی", "پناهیان", "رحیمی", "زارع", "موسوی", "صادقی", "کریمی"
+    ];
+    // یکی از گزینه‌ها برای تولید نام‌های بدون پسوند، خالی باقی مانده است
+    const SUFFIXES = [
+        "سیلویی", "دشتی", "تنگستانی", "بندری", "جاسکی", "جنوبی", 
+        "لارستانی", "بلوچی", "قشمی", "مینابی", "هرمزی", "یک چشم", ""
+    ];
+
+    const CARGO_OPTIONS = {
+        "crude": { name: "نفت خام (Crude Oil)", price_usd: 150000, price_irr: 90000000000 },
+        "lng": { name: "گاز مایع (LNG)", price_usd: 120000, price_irr: 72000000000 },
+        "food": { name: "مواد غذایی و غلات", price_usd: 15000, price_irr: 9000000000 },
+        "pesticide": { name: "کود شیمیایی", price_usd: 8000, price_irr: 4800000000 }
+    };
+
+    // وضعیت برنامه
+    let state = {
+        step: "home",
+        officer: "",
+        selectedCargo: "crude",
+        paymentMethod: "usd",
+        finalPriceText: "",
+        waitTime: 0,
+        elapsedTime: 0,
+        timerInterval: null
+    };
+
+    // تولید نام رندم افسر
+    function generateOfficerName() {
+        const rank = RANKS[Math.floor(Math.random() * RANKS.length)];
+        const first = FIRST_NAMES[Math.floor(Math.random() * FIRST_NAMES.length)];
+        const last = LAST_NAMES[Math.floor(Math.random() * LAST_NAMES.length)];
+        const suffix = SUFFIXES[Math.floor(Math.random() * SUFFIXES.length)];
+        
+        let fullName = `${rank} ${first} ${last}`;
+        if (suffix) {
+            fullName += ` ${suffix}`;
+        }
+        return fullName;
+    }
+
+    // تولید تاریخ شمسی تقریبی برای سال ۱۴۰۵ (همگام با سال میلادی ۲۰۲۶)
+    function getPersianDate() {
+        const today = new Date();
+        const year = 1405; 
+        const months = [
+            "فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور", 
+            "مهر", "آبان", "آذر", "دی", "بهمن", "اسفند"
+        ];
+        const monthIndex = (today.getMonth() + 9) % 12; // شروع حدودی فروردین از مارس
+        const day = Math.min(30, today.getDate());
+        return `${day} ${months[monthIndex]} ${year}`;
+    }
+
+    // تغییر مرحله نمایش
+    function showStep(stepId) {
+        document.querySelectorAll('.step-content').forEach(el => el.classList.remove('active'));
+        document.getElementById(`step-${stepId}`).classList.add('active');
+        state.step = stepId;
+    }
+
+    // شروع فرآیند جستجو با لودینگ زمان‌دار
+    function startSearching() {
+        showStep("searching");
+        state.elapsedTime = 0;
+        state.waitTime = Math.floor(Math.random() * (30 - 10 + 1)) + 10;
+
+        const progressBar = document.getElementById("progress-bar");
+        const progressText = document.getElementById("progress-text");
+
+        if (state.timerInterval) clearInterval(state.timerInterval);
+
+        state.timerInterval = setInterval(() => {
+            state.elapsedTime += 0.5;
+            let percentage = (state.elapsedTime / state.waitTime) * 100;
+            if (percentage > 100) percentage = 100;
+
+            progressBar.style.width = `${percentage}%`;
+            progressText.innerText = `در حال برقراری ارتباط با شناورهای گشتی... ${Math.floor(percentage)}%`;
+
+            if (percentage >= 100) {
+                clearInterval(state.timerInterval);
+                finishSearching();
+            }
+        }, 500);
+    }
+
+    // پخش افکت صدای بوق کشتی
+    function playHorn() {
+        const audio = document.getElementById("hornAudio");
+        audio.currentTime = 0;
+        audio.play().catch(e => console.log("خطا در پخش خودکار به علت سیاست‌های مرورگر: ", e));
+    }
+
+    // تکمیل لودینگ و رفتن به بخش اختصاص افسر
+    function finishSearching() {
+        state.officer = generateOfficerName();
+        document.getElementById("officer-info").innerHTML = `👮‍♂️ <strong>افسر مسئول پرونده شما:</strong> ${state.officer}`;
+        calculatePrice();
+        showStep("assigned");
+    }
+
+    // محاسبه قیمت بر اساس نوع بار و روش پرداخت انتخابی
+    function calculatePrice() {
+        const cargoKey = document.getElementById("cargo-select").value;
+        const paymentVal = document.querySelector('input[name="payment"]:checked').value;
+        
+        const cargo = CARGO_OPTIONS[cargoKey];
+        state.selectedCargo = cargo.name;
+        
+        let priceText = "";
+        
+        if (paymentVal === "usd") {
+            priceText = `$${cargo.price_usd.toLocaleString()}`;
+            state.paymentMethod = "دلار آمریکا (USD)";
+        } else if (paymentVal === "irr") {
+            priceText = `${cargo.price_irr.toLocaleString()} ریال`;
+            state.paymentMethod = "ریال ایران (IRR)";
+        } else if (paymentVal === "btc") {
+            const btcValue = (cargo.price_usd / 90000).toFixed(4);
+            priceText = `${btcValue} BTC (انتقال به ولت لایتنینگ پدافند)`;
+            state.paymentMethod = "بیت‌کوین (BTC)";
+        } else if (paymentVal === "gold") {
+            if (cargo.price_usd > 50000) {
+                const coins = Math.ceil(cargo.price_usd / 500);
+                priceText = `${coins} عدد سکه تمام بهار آزادی طرح جدید`;
+            } else {
+                const goldGrams = Math.ceil(cargo.price_usd / 80);
+                priceText = `${goldGrams} گرم طلای ۱۸ عیار آب‌شده با فاکتور رسمی`;
+            }
+            state.paymentMethod = "طلا و مسکوکات";
+        } else if (paymentVal === "saffron") {
+            const saffronKilo = Math.max(1, Math.ceil(cargo.price_usd / 3000));
+            priceText = `${saffronKilo} کیلوگرم زعفران سرگل صادراتی قائنات`;
+            state.paymentMethod = "تهاتر با زعفران";
+        } else if (paymentVal === "barter") {
+            priceText = "۲ بشکه نفت خام سنگین به ازای هر مایل عبور از آبراه";
+            state.paymentMethod = "تهاتر با نفت خام";
+        } else if (paymentVal === "pos") {
+            priceText = `${cargo.price_irr.toLocaleString()} ریال (به همراه ۳٪ کارمزد کارت به کارت به حساب پدافند)`;
+            state.paymentMethod = "کارت‌خوان سیار روی قایق تندرو";
+        } else if (paymentVal === "cleaning") {
+            priceText = "شست‌وشوی کامل بدنه قایق تندرو عاشورا با آب شیرین به همراه پولیش بدنه توسط ملوانان شما";
+            state.paymentMethod = "خدمات فیزیکی کارواش دریایی";
+        } else if (paymentVal === "music") {
+            priceText = "یک ساعت اجرای زنده تکنوازی سنتی توسط کاپیتان روی عرشه برای افسران شیفت پدافند";
+            state.paymentMethod = "خدمات فرهنگی و هنری";
+        }
+
+        state.finalPriceText = priceText;
+        document.getElementById("final-price-display").innerText = priceText;
+    }
+
+    // صدور فاکتور نهایی و نمایش افکت انفجار رنگی (Confetti)
+    function generateReceipt() {
+        const receiptId = `SH-${Math.floor(Math.random() * (999999 - 100000 + 1)) + 100000}`;
+        document.getElementById("receipt-id").innerText = receiptId;
+        document.getElementById("receipt-cargo").innerText = state.selectedCargo;
+        document.getElementById("receipt-payment").innerText = state.paymentMethod;
+        document.getElementById("receipt-price").innerText = state.finalPriceText;
+        
+        // نمایش تاریخ شمسی و امضا
+        document.getElementById("receipt-date").innerText = getPersianDate();
+        document.getElementById("receipt-officer-signature").innerText = `امضا: ${state.officer}`;
+
+        const statementText = `
+            "اینجانب <b>${state.officer}</b>، افسر فرماندهی مانیتورینگ و پایش آبراه، تایید می‌نمایم محموله شما شامل <b>${state.selectedCargo}</b> پس از تسویه عوارض عبور به ارزش <b>${state.finalPriceText}</b> بررسی و ثبت گردید. عبور ایمن شناور فوق‌الذکر از تنگه بین‌المللی هرمز بلامانع است. در پناه حق، سفر خوش کاپیتان."
+        `;
+        document.getElementById("receipt-statement").innerHTML = statementText;
+
+        showStep("receipt");
+
+        // اجرای افکت شادباش
+        confetti({
+            particleCount: 150,
+            spread: 80,
+            origin: { y: 0.6 }
+        });
+    }
+
+    // شروع مجدد برنامه
+    function resetApp() {
+        state.officer = "";
+        document.getElementById("progress-bar").style.width = "0%";
+        document.getElementById("cargo-select").value = "crude";
+        document.querySelector('input[name="payment"][value="usd"]').checked = true;
+        showStep("home");
+    }
+</script>
+
+</body>
+</html>
