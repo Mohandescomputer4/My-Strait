@@ -39,7 +39,7 @@ And if they're taking too long...
 
 You can use the horn to get their attention and hopefully make them find you faster.
 
-> **🔊 Current limitation:** The horn sound currently does not play when the project is hosted on GitHub Pages. This is a known issue and will be fixed in a future update.
+> **🔊 Current limitation:** The horn sound currently does not play when you try. This is a known issue and will be fixed in a future update.
 
 ### 3. 📦 Specify Your Cargo
 
