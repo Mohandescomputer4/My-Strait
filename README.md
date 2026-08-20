@@ -81,7 +81,7 @@ Simply use your fictional authorization and proceed with your fictional crossing
 
 ---
 
-## 🧪 Project Status
+## 👀 Project Status
 
 This project is currently an experimental side project and is **not intended for real-world use**.
 
