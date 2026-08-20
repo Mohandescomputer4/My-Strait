@@ -39,8 +39,6 @@ And if they're taking too long...
 
 You can use the horn to get their attention and hopefully make them find you faster.
 
-> **🔊 Current limitation:** The horn sound currently does not play when you try. This is a known issue and will be fixed in a future update.
-
 ### 3. 📦 Specify Your Cargo
 
 Once the patrol fleet finds you, you can specify what you're carrying.
