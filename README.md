@@ -87,7 +87,7 @@ Some features may be incomplete, simulated, or intentionally simplified.
 
 For example:
 
-* 🔊 The patrol horn currently has an audio issue on GitHub Pages.
+* 🔊 The patrol horn currently has an audio issue on GitHub Pages. [FIXED]
 * 🎭 Officers and fleets are fictional.
 * 💳 Payment methods are simulated.
 * 📄 Authorization IDs have no real-world validity.
